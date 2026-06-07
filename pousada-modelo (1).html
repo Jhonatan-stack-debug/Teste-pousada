@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pousada Vila das Bromélias — Natureza e Conforto</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --verde: #1C3520;
+    --verde-claro: #2E5435;
+    --creme: #F5ECD7;
+    --creme-escuro: #E8D9C0;
+    --terracota: #B5602A;
+    --terracota-hover: #9A4F21;
+    --branco: #FAF6EF;
+    --texto: #2C2C2A;
+    --texto-claro: #5F5E5A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--branco);
+    color: var(--texto);
+    font-weight: 300;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(28, 53, 32, 0.95);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--creme);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .logo span {
+    display: block;
+    font-size: 10px;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.18em;
+    font-weight: 400;
+    color: var(--creme-escuro);
+    text-transform: uppercase;
+  }
+
+  nav { display: flex; align-items: center; gap: 32px; }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+
+  nav a {
+    color: var(--creme-escuro);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--creme); }
+
+  .btn-wpp-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+
+  .btn-wpp-header:hover { background: #1ebe5d; }
+
+  .btn-wpp-header svg { width: 16px; height: 16px; fill: white; flex-shrink: 0; }
+
+  .menu-mobile { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .menu-mobile span { display: block; width: 24px; height: 1.5px; background: var(--creme); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 8s ease-out;
+  }
+
+  .hero-bg.loaded { transform: scale(1); }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15,30,18,0.55) 0%, rgba(15,30,18,0.35) 50%, rgba(15,30,18,0.65) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 0 5%;
+    max-width: 720px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--creme-escuro);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title em { font-style: italic; }
+
+  .hero-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,236,215,0.85);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--terracota);
+    color: white;
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--terracota-hover); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1.2s forwards;
+    opacity: 0;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.4);
+    animation: scrollLine 2s 1.5s infinite;
+  }
+
+  /* ─── SEÇÃO SOBRE ─── */
+  .sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+
+  .sobre-img {
+    background-image: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=900&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+  }
+
+  .sobre-texto {
+    background: var(--verde);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--creme-escuro);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .sobre-texto h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 46px);
+    font-weight: 300;
+    color: var(--creme);
+    line-height: 1.25;
+    margin-bottom: 24px;
+  }
+
+  .sobre-texto h2 em { font-style: italic; }
+
+  .sobre-texto p {
+    color: rgba(245,236,215,0.75);
+    line-height: 1.85;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .sobre-texto a {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--creme);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(245,236,215,0.4);
+    padding-bottom: 4px;
+    transition: border-color 0.2s;
+  }
+
+  .sobre-texto a:hover { border-color: var(--creme); }
+
+  /* ─── DIFERENCIAIS ─── */
+  .diferenciais {
+    background: var(--creme);
+    padding: 80px 5%;
+    text-align: center;
+  }
+
+  .diferenciais .secao-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 300;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+
+  .diferenciais .secao-sub {
+    color: var(--texto-claro);
+    font-size: 14px;
+    margin-bottom: 56px;
+  }
+
+  .diferenciais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .diferencial-item { text-align: center; }
+
+  .dif-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .dif-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--creme); stroke-width: 1.5; }
+
+  .diferencial-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+
+  .diferencial-item p {
+    font-size: 13px;
+    color: var(--texto-claro);
+    line-height: 1.7;
+  }
+
+  /* ─── ACOMODAÇÕES ─── */
+  .acomodacoes {
+    padding: 80px 5%;
+    background: var(--branco);
+  }
+
+  .secao-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .secao-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 300;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+
+  .secao-header p {
+    font-size: 14px;
+    color: var(--texto-claro);
+  }
+
+  .quartos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .quarto-card { position: relative; overflow: hidden; }
+
+  .quarto-img {
+    height: 340px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+  }
+
+  .quarto-card:hover .quarto-img { transform: scale(1.04); }
+
+  .quarto-info {
+    background: white;
+    padding: 28px;
+    border-top: 3px solid var(--terracota);
+  }
+
+  .quarto-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--verde);
+    margin-bottom: 8px;
+  }
+
+  .quarto-info p {
+    font-size: 13px;
+    color: var(--texto-claro);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .quarto-detalhes {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .quarto-detalhe {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--texto-claro);
+  }
+
+  .quarto-detalhe svg { width: 14px; height: 14px; fill: none; stroke: var(--terracota); stroke-width: 1.5; }
+
+  .btn-reservar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    background: var(--verde);
+    color: var(--creme);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .btn-reservar:hover { background: var(--verde-claro); }
+
+  .btn-reservar svg { width: 16px; height: 16px; fill: #25D366; }
+
+  /* ─── GALERIA ─── */
+  .galeria {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 3px;
+    max-width: 100%;
+  }
+
+  .gal-img {
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.3s;
+  }
+
+  .gal-img:hover { opacity: 0.88; }
+  .gal-img:first-child { grid-row: 1 / 3; }
+
+  /* ─── RESERVA DESTAQUE ─── */
+  .cta-reserva {
+    background: var(--verde);
+    padding: 72px 5%;
+    text-align: center;
+  }
+
+  .cta-reserva h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 300;
+    color: var(--creme);
+    margin-bottom: 12px;
+  }
+
+  .cta-reserva h2 em { font-style: italic; }
+
+  .cta-reserva p {
+    color: rgba(245,236,215,0.7);
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .btn-wpp-grande {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 18px 48px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-wpp-grande:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+  .btn-wpp-grande svg { width: 22px; height: 22px; fill: white; }
+
+  /* ─── LOCALIZAÇÃO ─── */
+  .localizacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+
+  .loc-mapa { background: var(--creme-escuro); position: relative; overflow: hidden; }
+
+  .loc-mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    min-height: 400px;
+    filter: grayscale(30%);
+  }
+
+  .loc-info {
+    background: var(--creme);
+    padding: 72px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .loc-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--verde);
+    margin-bottom: 24px;
+  }
+
+  .loc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .loc-item svg { width: 20px; height: 20px; fill: none; stroke: var(--terracota); stroke-width: 1.5; flex-shrink: 0; margin-top: 2px; }
+
+  .loc-item div p:first-child { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--texto-claro); margin-bottom: 3px; }
+  .loc-item div p:last-child { font-size: 15px; color: var(--verde); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #111a12;
+    padding: 56px 5% 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--creme);
+    margin-bottom: 16px;
+  }
+
+  .footer-logo span {
+    display: block;
+    font-size: 10px;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,236,215,0.5);
+    margin-top: 3px;
+  }
+
+  footer p { font-size: 13px; color: rgba(245,236,215,0.5); line-height: 1.8; }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,236,215,0.5);
+    margin-bottom: 16px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(245,236,215,0.7);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--creme); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245,236,215,0.1);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(245,236,215,0.3);
+  }
+
+  /* ─── WPP FLUTUANTE ─── */
+  .wpp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    z-index: 200;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .wpp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wpp-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── ANIMAÇÕES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav .nav-links { display: none; }
+    nav { gap: 16px; }
+    .menu-mobile { display: flex; }
+
+    .sobre { grid-template-columns: 1fr; }
+    .sobre-img { min-height: 280px; }
+    .sobre-texto { padding: 48px 28px; }
+
+    .localizacao { grid-template-columns: 1fr; }
+    .loc-info { padding: 48px 28px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+    .galeria { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-img:first-child { grid-column: 1 / 3; grid-row: auto; height: 240px; }
+    .gal-img { height: 180px; }
+
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#inicio" class="logo">
+    Vila das Bromélias
+    <span>Pousada & Natureza</span>
+  </a>
+  <nav>
+    <div class="nav-links">
+      <a href="#sobre">A Pousada</a>
+      <a href="#quartos">Quartos</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva." class="btn-wpp-header" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+      Reservar pelo WhatsApp
+    </a>
+    <button class="menu-mobile" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- MENU MOBILE -->
+<div id="mobile-menu" style="display:none;position:fixed;top:72px;left:0;right:0;background:var(--verde);z-index:99;padding:24px 5%;border-top:1px solid rgba(255,255,255,0.1);">
+  <a href="#sobre" onclick="toggleMenu()" style="display:block;color:var(--creme);text-decoration:none;padding:12px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,0.1);">A Pousada</a>
+  <a href="#quartos" onclick="toggleMenu()" style="display:block;color:var(--creme);text-decoration:none;padding:12px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,0.1);">Quartos</a>
+  <a href="#localizacao" onclick="toggleMenu()" style="display:block;color:var(--creme);text-decoration:none;padding:12px 0;font-size:15px;">Localização</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Bem-vindo à natureza</p>
+    <h1 class="hero-title">Um refúgio para <em>reconectar</em></h1>
+    <p class="hero-subtitle">Desperte entre as bromélias, respire o ar puro da mata e experiencie o verdadeiro descanso — sem abrir mão do conforto.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20verificar%20disponibilidade." target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+        Verificar disponibilidade
+      </a>
+      <a href="#quartos" class="btn-secondary">Conhecer os quartos</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-img"></div>
+  <div class="sobre-texto">
+    <p class="tag">Nossa história</p>
+    <h2>Natureza, silêncio<br>e <em>hospitalidade genuína</em></h2>
+    <p>Localizada no coração da mata atlântica, a Vila das Bromélias nasceu do desejo de oferecer um refúgio verdadeiro — onde o tempo passa mais devagar e cada detalhe foi pensado para o seu descanso.</p>
+    <p>São anos de história e hóspedes que retornam ano após ano. Aqui você não é um número de reserva — é um convidado.</p>
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20a%20pousada." target="_blank">Fale conosco →</a>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais">
+  <p class="tag" style="margin-bottom:8px;">Por que escolher a Vila</p>
+  <h2 class="secao-titulo">O que nos torna especiais</h2>
+  <p class="secao-sub">Cada detalhe pensado para a sua experiência</p>
+  <div class="diferenciais-grid">
+    <div class="diferencial-item">
+      <div class="dif-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h4>Chalés privativos</h4>
+      <p>Acomodações independentes rodeadas de natureza, com total privacidade para você e sua companhia.</p>
+    </div>
+    <div class="diferencial-item">
+      <div class="dif-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h4>Check-in 24h</h4>
+      <p>Chega na hora que quiser. Reserva e confirmação direto pelo WhatsApp — sem burocracia.</p>
+    </div>
+    <div class="diferencial-item">
+      <div class="dif-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <h4>Café colonial</h4>
+      <p>Produção artesanal com ingredientes locais. Um ritual delicioso para começar o dia com energia.</p>
+    </div>
+    <div class="diferencial-item">
+      <div class="dif-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h4>Pet friendly</h4>
+      <p>Seu melhor amigo é bem-vindo aqui. Temos espaço e cuidado especial para os bichinhos da família.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUARTOS -->
+<section class="acomodacoes" id="quartos">
+  <div class="secao-header">
+    <p class="tag">Onde você vai se hospedar</p>
+    <h2>Nossas Acomodações</h2>
+    <p>Cada quarto, uma experiência diferente com a natureza</p>
+  </div>
+
+  <div class="quartos-grid">
+    <div class="quarto-card">
+      <div class="quarto-img" style="background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80');"></div>
+      <div class="quarto-info">
+        <h3>Chalé Standard</h3>
+        <p>Conforto e simplicidade em meio à mata. Ideal para casais que buscam tranquilidade e contato com a natureza.</p>
+        <div class="quarto-detalhes">
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            2 pessoas
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+            25 m²
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+            Vista jardim
+          </div>
+        </div>
+        <a href="https://wa.me/5500000000000?text=Olá!%20Tenho%20interesse%20no%20Chalé%20Standard.%20Tem%20disponibilidade?" target="_blank" class="btn-reservar">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+          Reservar este quarto
+        </a>
+      </div>
+    </div>
+
+    <div class="quarto-card">
+      <div class="quarto-img" style="background-image:url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=700&q=80');"></div>
+      <div class="quarto-info">
+        <h3>Chalé Superior</h3>
+        <p>Mais espaço, decoração exclusiva e varanda privativa com rede. Perfeito para quem não abre mão do conforto extra.</p>
+        <div class="quarto-detalhes">
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            2 pessoas
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+            38 m²
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+            Varanda + rede
+          </div>
+        </div>
+        <a href="https://wa.me/5500000000000?text=Olá!%20Tenho%20interesse%20no%20Chalé%20Superior.%20Tem%20disponibilidade?" target="_blank" class="btn-reservar">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+          Reservar este quarto
+        </a>
+      </div>
+    </div>
+
+    <div class="quarto-card">
+      <div class="quarto-img" style="background-image:url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80');"></div>
+      <div class="quarto-info">
+        <h3>Suíte Master</h3>
+        <p>Nossa acomodação mais completa. Banheira de imersão, lareira e vista exclusiva para o jardim. Experiência inesquecível.</p>
+        <div class="quarto-detalhes">
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            2 pessoas
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+            55 m²
+          </div>
+          <div class="quarto-detalhe">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+            Banheira + lareira
+          </div>
+        </div>
+        <a href="https://wa.me/5500000000000?text=Olá!%20Tenho%20interesse%20na%20Suíte%20Master.%20Tem%20disponibilidade?" target="_blank" class="btn-reservar">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+          Reservar este quarto
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<div class="galeria">
+  <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=900&q=80');"></div>
+  <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&q=80');"></div>
+  <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80');"></div>
+  <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?w=500&q=80');"></div>
+  <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=500&q=80');"></div>
+</div>
+
+<!-- CTA RESERVA -->
+<section class="cta-reserva">
+  <h2>Reserve <em>diretamente</em><br>com a gente</h2>
+  <p>Sem intermediários, sem taxas. Fale conosco agora e garanta sua data.</p>
+  <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20na%20Vila%20das%20Bromélias." target="_blank" class="btn-wpp-grande">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+    Quero reservar agora
+  </a>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="localizacao" id="localizacao">
+  <div class="loc-mapa">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1865234.3!2d-47.5!3d-23.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce448183a461d1%3A0x9ba94b08ff335bae!2sSão%20Paulo%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="loc-info">
+    <p class="tag">Como nos encontrar</p>
+    <h2>Onde estamos</h2>
+    <div class="loc-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div>
+        <p>Endereço</p>
+        <p>Estrada das Bromélias, 142 — Serra, ES</p>
+      </div>
+    </div>
+    <div class="loc-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div>
+        <p>WhatsApp</p>
+        <p>(00) 00000-0000</p>
+      </div>
+    </div>
+    <div class="loc-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div>
+        <p>Horário de atendimento</p>
+        <p>Todos os dias — 08h às 22h</p>
+      </div>
+    </div>
+    <div class="loc-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <div>
+        <p>Check-in / Check-out</p>
+        <p>Check-in: a partir das 14h · Check-out: até 12h</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        Vila das Bromélias
+        <span>Pousada & Natureza</span>
+      </div>
+      <p>Um refúgio de natureza e conforto para quem busca reconectar com o essencial. Reservas diretas pelo WhatsApp, sem comissão e sem burocracia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a href="#sobre">A Pousada</a>
+      <a href="#quartos">Acomodações</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a>
+      <a href="#">Instagram</a>
+      <a href="#">E-mail</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Vila das Bromélias — Todos os direitos reservados
+  </div>
+</footer>
+
+<!-- WPP FLUTUANTE -->
+<a href="https://wa.me/5500000000000?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20reservar." target="_blank" class="wpp-float" title="Fale conosco">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.504 5.832L.057 23.032a.5.5 0 0 0 .62.62l5.2-1.447A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.807 9.807 0 0 1-5.003-1.374l-.358-.214-3.086.859.875-3.087-.233-.374A9.818 9.818 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/></svg>
+</a>
+
+<script>
+  document.getElementById('heroBg').classList.add('loaded');
+
+  function toggleMenu() {
+    var m = document.getElementById('mobile-menu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
